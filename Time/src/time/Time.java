@@ -87,18 +87,26 @@ public class Time
 	}
 
 	public static int getTotalMinutes(String time) throws NumberFormatException, StringIndexOutOfBoundsException
-	{
-		if (time.length()>13)
-		{
-			throw new NumberFormatException("your time was too long!");
-		}
-		return Integer.parseInt(time.substring(3,5));
-	}
+{
+    if (time.length() < 8)
+    {
+        throw new StringIndexOutOfBoundsException("Time must be in hh:mm:ss:mmss format");
+    }
+    if (time.length()>13)
+    {
+        throw new NumberFormatException("your time was too long!");
+    }
+    return Integer.parseInt(time.substring(3,5));
+}
 
-	public static int getTotalHours(String time)throws NumberFormatException, StringIndexOutOfBoundsException
-	{
-		return Integer.parseInt(time.substring(0,2));
-	}
+public static int getTotalHours(String time) throws NumberFormatException, StringIndexOutOfBoundsException
+{
+    if (time.length() < 8)
+    {
+        throw new StringIndexOutOfBoundsException("Time must be in hh:mm:ss:mmss format");
+    }
+    return Integer.parseInt(time.substring(0,2));
+}
 	
 public static int getMilliseconds(String time) throws NumberFormatException, StringIndexOutOfBoundsException {
 		
